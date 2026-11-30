@@ -1,38 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="16dp">
 
-    <LinearLayout
+    <TextView
+        android:id="@+id/napis"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="#FF9800"
+        android:padding="16dp"
+        android:text="nwm jakis text"
+        android:textColor="#000000"
+        android:textSize="48sp"/>
+
+    <SeekBar
+        android:id="@+id/suwakNapisu"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:max="100"
+        android:progress="100"/>
 
-        <TextView
-            android:id="@+id/napis"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="#FF9800"
-            android:padding="16dp"
-            android:text="Witaj!"
-            android:textColor="#000000"
-            android:textSize="48sp"/>
+    <TextView
+        android:id="@+id/wartoscNapisu"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="100%"/>
 
-        <SeekBar
-            android:id="@+id/suwakNapisu"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:max="100"
-            android:progress="100"/>
+    <View
+        android:id="@+id/kwadrat"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_marginTop="32dp"
+        android:background="#4CAF50"/>
 
-        <TextView
-            android:id="@+id/wartoscNapisu"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="100%"/>
+    <TextView
+        android:id="@+id/wartoscKwadratu"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="100%"/>
 
-    </LinearLayout>
-</ScrollView>
+    <Button
+        android:id="@+id/przyciskMinus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="-10%"/>
+
+    <Button
+        android:id="@+id/przyciskPlus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="+10%"/>
+
+</LinearLayout>
