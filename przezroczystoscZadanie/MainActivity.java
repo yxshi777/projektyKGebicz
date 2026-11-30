@@ -16,6 +16,8 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
 
+    int procentKwadratu = 100;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -27,12 +29,15 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        
         TextView napis = findViewById(R.id.napis);
         TextView wartoscNapisu = findViewById(R.id.wartoscNapisu);
         SeekBar suwakNapisu = findViewById(R.id.suwakNapisu);
 
-        
+        View kwadrat = findViewById(R.id.kwadrat);
+        TextView wartoscKwadratu = findViewById(R.id.wartoscKwadratu);
+        Button przyciskMinus = findViewById(R.id.przyciskMinus);
+        Button przyciskPlus = findViewById(R.id.przyciskPlus);
+
         suwakNapisu.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {@Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser){
                 int alpha = progress * 255 / 100;
@@ -41,6 +46,18 @@ public class MainActivity extends AppCompatActivity {
             }
             @Override public void onStartTrackingTouch(SeekBar seekBar){ }
             @Override public void onStopTrackingTouch(SeekBar seekBar){ }
+        });
+
+        przyciskMinus.setOnClickListener(v -> {
+            procentKwadratu = Math.max(0, procentKwadratu - 10);
+            kwadrat.setAlpha(procentKwadratu);
+            wartoscKwadratu.setText(procentKwadratu + "%");
+        });
+
+        przyciskPlus.setOnClickListener(v -> {
+            procentKwadratu = Math.min(100, procentKwadratu + 10);
+            kwadrat.setAlpha(procentKwadratu);
+            wartoscKwadratu.setText(procentKwadratu + "%");
         });
     }
 }
