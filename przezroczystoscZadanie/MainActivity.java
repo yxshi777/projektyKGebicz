@@ -50,7 +50,7 @@ public class MainActivity extends AppCompatActivity {
 
         przyciskMinus.setOnClickListener(v -> {
             procentKwadratu = Math.max(0, procentKwadratu - 10);
-            kwadrat.setAlpha(procentKwadratu);
+            kwadrat.setAlpha(procentKwadratu / 100f);
             wartoscKwadratu.setText(procentKwadratu + "%");
         });
 
